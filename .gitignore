@@ -1,0 +1,6 @@
+bin/
+obj/
+out/
+*.user
+.vs/
+docs/screenshots/*/*-end.png

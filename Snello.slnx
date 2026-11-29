@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Snello.Cli/Snello.Cli.csproj" />
+    <Project Path="src/Snello.Core/Snello.Core.csproj" />
+    <Project Path="src/Snello/Snello.csproj" />
+  </Folder>
+</Solution>

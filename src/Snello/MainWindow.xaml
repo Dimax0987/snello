@@ -1,0 +1,44 @@
+﻿<ui:FluentWindow x:Class="Snello.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:p="clr-namespace:Snello.Pages"
+                 xmlns:u="clr-namespace:Snello.Ui"
+                 Title="Snello" Icon="pack://application:,,,/Assets/snello.ico" Width="1180" Height="780" MinWidth="900" MinHeight="600"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{u:T 'Snello — Windows leggero'}">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Assets/snello-256.png" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ui:NavigationView x:Name="Nav" Grid.Row="1" PaneDisplayMode="Left" IsBackButtonVisible="Collapsed"
+                           OpenPaneLength="230" IsPaneToggleVisible="True">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Content="{u:T 'Panoramica'}" TargetPageType="{x:Type p:OverviewPage}" Icon="{ui:SymbolIcon Home24}" />
+                <ui:NavigationViewItem Content="{u:T 'Defender'}" TargetPageType="{x:Type p:DefenderPage}" Icon="{ui:SymbolIcon ShieldCheckmark24}" />
+                <ui:NavigationViewItem Content="{u:T 'Windows Update'}" TargetPageType="{x:Type p:UpdatePage}" Icon="{ui:SymbolIcon ArrowSync24}" />
+                <ui:NavigationViewItem Content="{u:T 'Pulizia'}" TargetPageType="{x:Type p:CleanerPage}" Icon="{ui:SymbolIcon Broom24}" />
+                <ui:NavigationViewItem Content="{u:T 'Memoria'}" TargetPageType="{x:Type p:MemoryPage}" Icon="{ui:SymbolIcon DeveloperBoard24}" />
+                <ui:NavigationViewItem Content="{u:T 'Debloat'}" TargetPageType="{x:Type p:DebloatPage}" Icon="{ui:SymbolIcon AppsList24}" />
+                <ui:NavigationViewItem Content="{u:T 'Servizi'}" TargetPageType="{x:Type p:ServicesPage}" Icon="{ui:SymbolIcon WrenchScrewdriver24}" />
+                <ui:NavigationViewItem Content="{u:T 'Privacy'}" TargetPageType="{x:Type p:PrivacyPage}" Icon="{ui:SymbolIcon EyeOff24}" />
+                <ui:NavigationViewItem Content="{u:T 'Avvio'}" TargetPageType="{x:Type p:StartupPage}" Icon="{ui:SymbolIcon Rocket24}" />
+                <ui:NavigationViewItem Content="{u:T 'Disinstalla'}" TargetPageType="{x:Type p:UninstallPage}" Icon="{ui:SymbolIcon Delete24}" />
+                <ui:NavigationViewItem Content="{u:T 'Registro'}" TargetPageType="{x:Type p:RegistryPage}" Icon="{ui:SymbolIcon Database24}" />
+            </ui:NavigationView.MenuItems>
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="{u:T 'Impostazioni'}" TargetPageType="{x:Type p:SettingsPage}" Icon="{ui:SymbolIcon Settings24}" />
+            </ui:NavigationView.FooterMenuItems>
+        </ui:NavigationView>
+    </Grid>
+</ui:FluentWindow>

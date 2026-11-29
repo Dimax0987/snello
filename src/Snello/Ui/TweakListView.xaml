@@ -1,0 +1,113 @@
+<UserControl x:Class="Snello.Ui.TweakListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:u="clr-namespace:Snello.Ui">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Barra superiore: profili e ricerca -->
+        <Border x:Name="TopBar" Grid.Row="0" Padding="16,12" Margin="0,0,0,8" CornerRadius="8"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel x:Name="ProfilePanel" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{u:T 'Profilo:'}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    <ComboBox x:Name="ProfileBox" Width="170" SelectionChanged="ProfileBox_SelectionChanged">
+                        <ComboBoxItem Content="{u:T 'Personalizzato'}" Tag="" />
+                        <ComboBoxItem Content="{u:T 'Leggero'}" Tag="leggero" />
+                        <ComboBoxItem Content="{u:T 'Bilanciato'}" Tag="bilanciato" />
+                        <ComboBoxItem Content="{u:T 'Aggressivo'}" Tag="aggressivo" />
+                    </ComboBox>
+                    <TextBlock x:Name="ProfileHint" Style="{StaticResource Desc}" VerticalAlignment="Center" Margin="12,0,0,0" MaxWidth="420" />
+                </StackPanel>
+                <ui:TextBox x:Name="Search" Grid.Column="2" Width="240" PlaceholderText="{u:T 'Cerca…'}" Icon="{ui:SymbolIcon Search24}"
+                            TextChanged="Search_TextChanged" />
+            </Grid>
+        </Border>
+
+        <!-- Elenco -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" x:Name="Scroller" Padding="0,0,14,0">
+            <StackPanel>
+                <ui:ProgressRing x:Name="Loader" IsIndeterminate="True" Margin="0,40" HorizontalAlignment="Center" />
+                <TextBlock x:Name="LoaderText" Text="{u:T 'Controllo cosa è già stato fatto su questo PC…'}" HorizontalAlignment="Center" Style="{StaticResource Desc}" />
+                <ItemsControl x:Name="Groups">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Key}" Style="{StaticResource Section}" />
+                                <ItemsControl ItemsSource="{Binding}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,0,0,4" Padding="16,12" CornerRadius="6"
+                                                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Margin="0,0,16,0">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0"
+                                                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                                            <Border Style="{StaticResource Pill}" Background="{Binding RiskBg}">
+                                                                <TextBlock Text="{Binding RiskText}" FontSize="11" Foreground="{Binding RiskFg}" />
+                                                            </Border>
+                                                            <Border Style="{StaticResource Pill}" Background="{Binding StateBg}">
+                                                                <TextBlock Text="{Binding StateText}" FontSize="11" Foreground="{Binding StateFg}" />
+                                                            </Border>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding Description}" Style="{StaticResource Desc}" Margin="0,4,0,0" />
+                                                        <TextBlock Text="{Binding Warning, StringFormat=⚠ {0}}" Style="{StaticResource Desc}" Foreground="#E0A010"
+                                                                   Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}" />
+                                                        <TextBlock Text="{Binding Extra}" Style="{StaticResource Desc}" FontStyle="Italic"
+                                                                   Visibility="{Binding HasExtra, Converter={StaticResource BoolToVis}}" />
+                                                    </StackPanel>
+                                                    <ui:ToggleSwitch Grid.Column="1" VerticalAlignment="Center"
+                                                                     IsChecked="{Binding Desired, Mode=TwoWay}" IsEnabled="{Binding CanToggle}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Barra azioni -->
+        <StackPanel Grid.Row="2" Margin="0,8,0,0">
+            <ui:InfoBar x:Name="Info" IsClosable="True" Margin="0,0,0,8" />
+            <Border Padding="16,10" CornerRadius="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:ProgressRing x:Name="Busy" IsIndeterminate="True" Width="18" Height="18" Margin="0,0,10,0" Visibility="Collapsed" />
+                        <TextBlock x:Name="Status" VerticalAlignment="Center" Text="{u:T 'Nessuna modifica in sospeso.'}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <ui:Button x:Name="RefreshBtn" Content="{u:T 'Ricontrolla'}" Icon="{ui:SymbolIcon ArrowClockwise24}" Margin="0,0,8,0" Click="Refresh_Click" />
+                        <ui:Button x:Name="CancelBtn" Content="{u:T 'Annulla'}" Icon="{ui:SymbolIcon ArrowUndo24}" Margin="0,0,8,0" Click="Cancel_Click" />
+                        <ui:Button x:Name="ApplyBtn" Content="{u:T 'Applica'}" Appearance="Primary" Icon="{ui:SymbolIcon CheckmarkCircle24}" Click="Apply_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>
