@@ -37,6 +37,7 @@ Snello è un programma portatile per Windows 11 con grafica nativa in stile Wind
 | **Privacy** | Telemetria, ID pubblicitario, suggerimenti e app sponsorizzate, ricerca Bing, cronologia attività, localizzazione, raccolta di scrittura e voce. |
 | **Avvio** | Programmi, attività e servizi all'avvio, con lo stesso stato di Gestione attività; disattiva, elimina e ripristina. |
 | **Disinstalla** | Disinstallazione multipla (anche silenziosa) di programmi e app dello Store, con ricerca e rimozione dei residui (cartelle nel Cestino, registro salvato prima). |
+| **Reinstalla app** | Rimette dalle fonti ufficiali (Microsoft Store, winget) le app tolte dal debloat: Store, Xbox, Game Bar, Edge, OneDrive, Copilot, Teams, Outlook, Widget, Fotocamera e altre; prima riattiva criteri e servizi che le bloccavano. |
 | **Registro** | Pulizia solo delle voci orfane sicure, con backup e ripristino. |
 | **Impostazioni** | Punto di ripristino, "annulla tutto", memoria virtuale (dimensione del file di paging), esporta/importa la configurazione, tema, lingua. |
 
@@ -75,6 +76,7 @@ Snello is a portable Windows 11 app with a native Windows 11 look (Mica, Fluent,
 | **Privacy** | Telemetry, advertising ID, suggestions and sponsored apps, Bing search, activity history, location, inking and speech collection. |
 | **Startup** | Startup programs, tasks and services with the same state as Task Manager; disable, delete and restore. |
 | **Uninstall** | Bulk (optionally silent) uninstall of programs and Store apps, with leftover scan and removal (folders to the Recycle Bin, registry backed up first). |
+| **Reinstall apps** | Brings back, from official sources (Microsoft Store, winget), the apps removed by the debloat: Store, Xbox, Game Bar, Edge, OneDrive, Copilot, Teams, Outlook, Widgets, Camera and more; it first re-enables the policies and services that blocked them. |
 | **Registry** | Cleans only safe orphaned entries, with backup and restore. |
 | **Settings** | Restore point, "undo everything", virtual memory (page file size), export/import configuration, theme, language. |
 

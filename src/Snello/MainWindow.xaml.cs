@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -63,7 +63,7 @@ public partial class MainWindow : FluentWindow
     {
         Directory.CreateDirectory(dir);
         Type[] pages = [typeof(OverviewPage), typeof(DefenderPage), typeof(UpdatePage), typeof(CleanerPage), typeof(MemoryPage), typeof(DebloatPage),
-            typeof(ServicesPage), typeof(PrivacyPage), typeof(StartupPage), typeof(UninstallPage), typeof(RegistryPage), typeof(SettingsPage)];
+            typeof(ServicesPage), typeof(PrivacyPage), typeof(StartupPage), typeof(UninstallPage), typeof(ReinstallPage), typeof(RegistryPage), typeof(SettingsPage)];
         var report = new List<string>();
         foreach (var t in pages)
         {

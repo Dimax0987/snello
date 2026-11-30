@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\Snello.Core\Snello.Core.csproj" />
@@ -22,7 +22,7 @@
     <AssemblyTitle>Snello</AssemblyTitle>
     <Product>Snello</Product>
     <Description>Alleggerisce e configura Windows 11</Description>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationIcon>Assets\snello.ico</ApplicationIcon>
     <!-- In Debug resta senza elevazione per i test con screenshot; la versione pubblicata chiede l'amministratore -->
     <ApplicationManifest Condition="'$(Configuration)' == 'Release'">app.manifest</ApplicationManifest>
