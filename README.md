@@ -98,6 +98,7 @@ Requires the [.NET 10 SDK](https://dotnet.microsoft.com/). `dotnet publish src/S
 | ![Pulizia](docs/screenshots/it/04-cleanup.png) | ![Memoria](docs/screenshots/it/05-memory.png) |
 | ![Debloat](docs/screenshots/it/06-debloat.png) | ![Servizi](docs/screenshots/it/07-services.png) |
 | ![Privacy](docs/screenshots/it/08-privacy.png) | ![Impostazioni](docs/screenshots/it/10-settings.png) |
+| ![Reinstalla app](docs/screenshots/it/11-reinstall.png) | ![Registro](docs/screenshots/it/09-registry.png) |
 
 English screenshots: [`docs/screenshots/en`](docs/screenshots/en).
 
